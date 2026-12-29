@@ -7,119 +7,75 @@
   <meta name="description" content="This page does not exist on the public record.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#f6f0e4">
-  
-  <link rel="alternate" hreflang="en-IN" href="https://subham460.github.io/design3/pharmacy/">
-  <link rel="alternate" hreflang="hi" href="https://subham460.github.io/design3/hi/pharmacy/">
-  <link rel="alternate" hreflang="x-default" href="https://subham460.github.io/design3/pharmacy/">
-  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon.svg">
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/fraunces-latin-normal.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/source-serif-4-latin-normal.woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/fonts.css">
-  <link rel="stylesheet" href="/assets/css/tokens.css">
-  <link rel="stylesheet" href="/assets/css/components.css">
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <link rel="stylesheet" href="/assets/css/site-pages.css">
-  <script>document.documentElement.classList.add('js');</script>
-  
+  <meta name="robots" content="noindex">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background: #f6f0e4;
+      color: #231c14;
+      font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    main { width: 100%; max-width: 560px; }
+    .kicker {
+      margin: 0 0 12px;
+      font-family: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8a2a1c;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: Fraunces, Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 8vw, 48px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+    p { margin: 0 0 24px; }
+    a.btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: #8a2a1c;
+      color: #fffaf0;
+      font-family: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+    }
+    a.btn:hover { background: #5a1d12; }
+    a.btn:focus-visible { outline: 3px solid #b3261e; outline-offset: 3px; }
+    .alt { margin: 18px 0 0; font-size: 15px; }
+    .alt a { color: #8a2a1c; text-underline-offset: 3px; }
+    .foot {
+      margin: 36px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid #e7dcc6;
+      font-family: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #675a47;
+    }
+  </style>
 </head>
-<body class="notfound-page" data-page="record" data-lang="en">
-<a class="skip-link" href="#main">Skip to main content</a>
-<header class="site-header" id="top">
-  <div class="topbar">
-    <div class="container topbar-inner">
-      <p class="topbar-note"><span class="sq" aria-hidden="true"></span>Public pharmacy record<span class="topbar-dot" aria-hidden="true">·</span><span class="topbar-nologin">No login required</span></p>
-      <div class="topbar-side">
-        <a class="topbar-order" href="order/">Order: 01 Oct 2026</a>
-        <div class="lang-switch" role="group" aria-label="Language">
-  <span class="lang-label">Language</span>
-  <a class="lang-link is-active" href="pharmacy/" hreflang="en" lang="en" aria-current="true" data-lang-link>English</a>
-  <span class="lang-sep" aria-hidden="true">/</span>
-  <a class="lang-link" href="hi/pharmacy/" hreflang="hi" lang="hi" data-lang-link>हिंदी</a>
-</div>
-      </div>
-    </div>
-  </div>
-  <div class="masthead container">
-    <p class="masthead-side masthead-left"><span>Lucknow edition</span><span>Gomti Nagar</span></p>
-    <a class="brand" href="pharmacy/">
-      <span class="brand-orn" aria-hidden="true">❦</span>
-      <span class="brand-name">Awadh Hospital Pharmacy</span>
-      <span class="brand-sub">Public record · Gomti Nagar, Lucknow</span>
-    </a>
-    <p class="masthead-side masthead-right"><span>Demonstration record</span><span>Sample data</span></p>
-  </div>
-  <nav class="nav site-nav" aria-label="Primary">
-    <div class="nav-inner">
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-nav-toggle data-label-open="Sections" data-label-close="Close sections">
-        <span class="nav-toggle-bars" aria-hidden="true"><span></span><span></span><span></span></span>
-        <span class="nav-toggle-text" data-nav-toggle-text>Sections</span>
-      </button>
-      <ul class="nav-menu" id="site-menu">
-<li><a class="nav-link" href="#licence">Licence</a></li>
-<li><a class="nav-link" href="#pharmacists">Pharmacists</a></li>
-<li><a class="nav-link" href="#stock">Weekly stock</a></li>
-<li><a class="nav-link" href="#prices">Price list</a></li>
-<li><a class="nav-link" href="#poster">Counter poster</a></li>
-<li class="nav-item-corr"><a class="nav-link" href="#corrections">Corrections</a></li>
-<li class="nav-item-order"><a class="nav-link" href="order/">The order</a></li>
-      </ul>
-      <a class="nav-call" href="tel:+919000000000"><span class="sq sq-primary" aria-hidden="true"></span><span class="nav-call-label">Corrections</span><span class="nav-call-number">+91 90000 00000</span></a>
-    </div>
-  </nav>
-</header>
-<main id="main" tabindex="-1" class="notfound">
-  <div class="container notfound-inner">
+<body>
+  <main id="main" tabindex="-1">
     <p class="kicker">404 · Awadh Hospital Pharmacy</p>
-    <h1 class="page-title">Page not found</h1>
-    <p class="page-sub">This page does not exist on the public record.</p>
-    <p><a class="btn btn-primary" href="pharmacy/">Go to the public record</a></p>
-  </div>
-</main>
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div class="footer-brand">
-        <a class="brand brand-footer" href="pharmacy/">
-          <span class="brand-orn" aria-hidden="true">❦</span>
-          <span class="brand-name">Awadh Hospital Pharmacy</span>
-        </a>
-        <p class="footer-tagline">Public record for Awadh Hospital Pharmacy, Gomti Nagar, Lucknow.</p>
-        <p class="footer-trust"><span class="sq sq-primary" aria-hidden="true"></span>No login · No cookies · No tracking</p>
-      </div>
-      <nav class="footer-col" aria-label="This record">
-        <p class="footer-head">This record</p>
-        <ul>
-          <li><a href="pharmacy/#licence">Licence</a></li>
-          <li><a href="pharmacy/#pharmacists">Pharmacists</a></li>
-          <li><a href="pharmacy/#stock">Weekly stock</a></li>
-          <li><a href="pharmacy/#prices">Price list</a></li>
-        </ul>
-      </nav>
-      <nav class="footer-col" aria-label="Resources">
-        <p class="footer-head">Resources</p>
-        <ul>
-          <li><a href="poster/">Counter poster</a></li>
-          <li><a href="order/">Order transcript</a></li>
-          <li><a href="pharmacy/#corrections">Corrections &amp; stock confirmation</a></li>
-          <li><a href="hi/pharmacy/" hreflang="hi">Read this record in Hindi</a></li>
-        </ul>
-      </nav>
-      <div class="footer-col footer-contact">
-        <p class="footer-head">Contact</p>
-        <ul>
-          <li><a class="footer-phone" href="tel:+919000000000">+91 90000 00000</a></li>
-          <li><span>Monday–Saturday · 9:00 am – 6:00 pm</span></li>
-          <li><a href="mailto:records@awadhpharmacy.in">records@awadhpharmacy.in</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer-legal">
-      <p class="footer-disclosure"><strong>Demonstration record · sample data</strong> — Fictional pharmacy and fictional data. Not affiliated with the Government of Uttar Pradesh; not an official publication.</p>
-      <p class="footer-copy">© 2026 Awadh Hospital Pharmacy · Demo site · Updated Monday, 28 December 2026</p>
-    </div>
-  </div>
-</footer>
-<script src="/assets/js/data.js" defer></script>
-<script src="/assets/js/site.js" defer></script>
+    <h1>Page not found</h1>
+    <p>This page does not exist on the public record.</p>
+    <p><a class="btn" href="https://subham460.github.io/design3/pharmacy/">Go to the public record</a></p>
+    <p class="alt"><a href="https://subham460.github.io/design3/hi/pharmacy/" hreflang="hi" lang="hi">सार्वजनिक रिकॉर्ड हिंदी में देखें</a></p>
+    <p class="foot">Demonstration record · sample data · not affiliated with the Government of Uttar Pradesh</p>
+  </main>
 </body>
 </html>

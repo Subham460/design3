@@ -32,7 +32,13 @@ const PAGE_FILE = {
   poster: { en: "poster/index.html", hi: "hi/poster/index.html" }
 };
 
-const rootFor = (lang) => (lang === "hi" ? "../../../" : "../../");
+/* Relative prefix from a page back to the repository root (the folder that holds
+ * index.html and assets/). The site may be served from a domain root OR from a
+ * project sub-path such as /design3/, so links are relative to the page:
+ *   /design3/pharmacy/     -> ../      /design3/hi/pharmacy/ -> ../../
+ *   /design3/order/        -> ../      /design3/hi/order/    -> ../../
+ *   /design3/poster/       -> ../      /design3/hi/poster/   -> ../../ */
+const rootFor = (lang) => (lang === "hi" ? "../../" : "../");
 const absUrl = (page, lang) => ABS_ORIGIN + "/" + PAGE_PATH[page][lang];
 
 /* --------------------------------------------------------------- helpers */
@@ -877,23 +883,91 @@ function rootRedirect() {
 
 function notFoundPage() {
   const t = T.en;
-  const root = "";
-  const main = `<main id="main" tabindex="-1" class="notfound">
-  <div class="container notfound-inner">
+  /* Self-contained on purpose: a 404 can be served at any URL depth, so this page
+   * uses inline Warm Editorial colours and an absolute canonical link instead of
+   * shared stylesheets or relative asset paths. */
+  return `<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(t.notFoundTitle)} | ${pageTitleSuffix("en")}</title>
+  <meta name="description" content="${esc(t.notFoundText)}">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f0e4">
+  <meta name="robots" content="noindex">
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 20px;
+      background: #f6f0e4;
+      color: #231c14;
+      font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    main { width: 100%; max-width: 560px; }
+    .kicker {
+      margin: 0 0 12px;
+      font-family: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8a2a1c;
+    }
+    h1 {
+      margin: 0 0 16px;
+      font-family: Fraunces, Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 8vw, 48px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      font-weight: 600;
+    }
+    p { margin: 0 0 24px; }
+    a.btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: #8a2a1c;
+      color: #fffaf0;
+      font-family: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+    }
+    a.btn:hover { background: #5a1d12; }
+    a.btn:focus-visible { outline: 3px solid #b3261e; outline-offset: 3px; }
+    .alt { margin: 18px 0 0; font-size: 15px; }
+    .alt a { color: #8a2a1c; text-underline-offset: 3px; }
+    .foot {
+      margin: 36px 0 0;
+      padding-top: 16px;
+      border-top: 1px solid #e7dcc6;
+      font-family: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #675a47;
+    }
+  </style>
+</head>
+<body>
+  <main id="main" tabindex="-1">
     <p class="kicker">404 · ${esc(D.licence.pharmacyName)}</p>
-    <h1 class="page-title">${esc(t.notFoundTitle)}</h1>
-    <p class="page-sub">${esc(t.notFoundText)}</p>
-    <p><a class="btn btn-primary" href="pharmacy/">${esc(t.notFoundBtn)}</a></p>
-  </div>
-</main>`;
-  let html = layout({
-    lang: "en", page: "record", root: "", title: `${t.notFoundTitle} | ${pageTitleSuffix("en")}`,
-    description: t.notFoundText, bodyClass: "notfound-page", main
-  });
-  // 404 can be served at any depth; make asset and link URLs root-relative to the repo root path.
-  html = html.replaceAll('href="assets/', 'href="/assets/').replaceAll('src="assets/', 'src="/assets/');
-  html = html.replace('<link rel="canonical" href="https://subham460.github.io/design3/pharmacy/">', "");
-  return html;
+    <h1>${esc(t.notFoundTitle)}</h1>
+    <p>${esc(t.notFoundText)}</p>
+    <p><a class="btn" href="${esc(D.site.canonicalRecordUrl)}">${esc(t.notFoundBtn)}</a></p>
+    <p class="alt"><a href="${esc(D.site.canonicalRecordUrl.replace(/pharmacy\/$/, "hi/pharmacy/"))}" hreflang="hi" lang="hi">सार्वजनिक रिकॉर्ड हिंदी में देखें</a></p>
+    <p class="foot">Demonstration record · sample data · not affiliated with the Government of Uttar Pradesh</p>
+  </main>
+</body>
+</html>
+`;
 }
 
 /* --------------------------------------------------------------- writing */

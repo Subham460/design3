@@ -334,7 +334,7 @@ for (const lang of ["en", "hi"]) {
   }
   check(`${tag}: R6 caption + th scope=col + focusable scroll region (role=region, tabindex=0)`, /price|मूल्य/i.test(c.priceCaption) && c.priceRegionRole === "region" && c.priceRegionTab === "0", `${c.priceCaption} | ${c.priceRegionRole} ${c.priceRegionTab}`);
   check(`${tag}: R6 mobile labels present in DOM for every row (5 per row)`, c.priceLabelsInDom.length === 5 && c.rowsHaveLabels, c.priceLabelsInDom.join(" | "));
-  check(`${tag}: R7 poster links (print page, prebuilt PDF, QR PNG + SVG)`, c.posterHref === (lang === "hi" ? "../../../hi/poster/" : "../../poster/") && /awadh-counter-poster-a4\.pdf$/.test(c.posterPdf) && c.posterPreviewOk && c.qrLinks.length === 2 && c.qrLinks.some((h) => h.endsWith("qr-pharmacy.png")) && c.qrLinks.some((h) => h.endsWith("qr-pharmacy.svg")), `${c.posterPdf} | ${c.qrLinks.join(",")}`);
+  check(`${tag}: R7 poster links (print page, prebuilt PDF, QR PNG + SVG)`, c.posterHref === (lang === "hi" ? "../../hi/poster/" : "../poster/") && /awadh-counter-poster-a4\.pdf$/.test(c.posterPdf) && c.posterPreviewOk && c.qrLinks.length === 2 && c.qrLinks.some((h) => h.endsWith("qr-pharmacy.png")) && c.qrLinks.some((h) => h.endsWith("qr-pharmacy.svg")), `${c.posterPdf} | ${c.qrLinks.join(",")}`);
   check(`${tag}: canonical + hreflang alternates + html lang`, c.canonical === `https://subham460.github.io/design3/${lang === "hi" ? "hi/" : ""}pharmacy/` && c.alternates.length === 3 && c.htmlLang === (lang === "hi" ? "hi" : "en-IN"), `${c.canonical} | ${c.alternates.join(" ")}`);
   check(`${tag}: section anchors #licence #pharmacists #stock #prices #poster #corrections`, ["licence", "pharmacists", "stock", "prices", "poster", "corrections"].every((id) => c.sectionIds.includes(id)), c.sectionIds.join(","));
   check(`${tag}: language switch points to the other language of the same page`, c.langLinks.length === 2 && c.langLinks.some((l) => l.hreflang === "hi" && l.href.endsWith("hi/pharmacy/")) && c.langLinks.some((l) => l.hreflang === "en" && l.href.endsWith("/pharmacy/")) && c.langLinks.every((l) => l.lang === l.hreflang), JSON.stringify(c.langLinks));
@@ -410,7 +410,7 @@ section("Language switch, hash preservation, localized metadata");
   await open(page, "pharmacy/#prices");
   await page.waitForTimeout(200);
   const hiHref = await page.getAttribute('.lang-link[hreflang="hi"]', "href");
-  check("EN→HI switch keeps #prices", hiHref === "../../hi/pharmacy/#prices", hiHref);
+  check("EN→HI switch keeps #prices", hiHref === "../hi/pharmacy/#prices", hiHref);
   await page.click('.lang-link[hreflang="hi"]');
   await page.waitForLoadState("networkidle");
   await page.waitForTimeout(250);
@@ -418,7 +418,7 @@ section("Language switch, hash preservation, localized metadata");
   check("R10: official names stay as printed (pharmacist names in Latin on HI page)", (await page.locator(".ph-name").allInnerTexts()).join(" | ") === "Dr. Ananya Tripathi | Rohan Srivastava", (await page.locator(".ph-name").allInnerTexts()).join(" | "));
   check("URL hash preserved after switching to HI", page.url().endsWith("/hi/pharmacy/#prices"), page.url());
   const enHref = await page.getAttribute('.lang-link[hreflang="en"]', "href");
-  check("HI→EN switch keeps #prices", enHref === "../../../pharmacy/#prices", enHref);
+  check("HI→EN switch keeps #prices", enHref === "../../pharmacy/#prices", enHref);
   await page.click('.lang-link[hreflang="en"]');
   await page.waitForLoadState("networkidle");
   await page.waitForTimeout(200);
@@ -427,13 +427,13 @@ section("Language switch, hash preservation, localized metadata");
   // order page + poster page language switch without hash
   await open(page, "order/");
   const hiOrder = await page.getAttribute('.lang-link[hreflang="hi"]', "href");
-  check("order: EN→HI switch target", hiOrder === "../../hi/order/", hiOrder);
+  check("order: EN→HI switch target", hiOrder === "../hi/order/", hiOrder);
   await open(page, "hi/order/");
   const enOrder = await page.getAttribute('.lang-link[hreflang="en"]', "href");
-  check("order: HI→EN switch target", enOrder === "../../../order/", enOrder);
+  check("order: HI→EN switch target", enOrder === "../../order/", enOrder);
   await open(page, "poster/");
   const hiPoster = await page.getAttribute('.lang-link[hreflang="hi"]', "href");
-  check("poster: EN→HI switch target", hiPoster === "../../hi/poster/", hiPoster);
+  check("poster: EN→HI switch target", hiPoster === "../hi/poster/", hiPoster);
   await context.close();
 }
 
@@ -647,7 +647,7 @@ section("Internal links, anchors and assets");
   check("root index.html redirects to pharmacy/ (meta refresh + JS)", /url=pharmacy\//.test(root) && /location\.replace\("pharmacy\/"\)/.test(root) && /href="pharmacy\/"/.test(root));
   await page.goto(BASE + "404.html", { waitUntil: "networkidle" });
   const nf = await page.evaluate(() => ({ h1: document.querySelector("h1")?.textContent, hasMain: !!document.querySelector("main"), links: [...document.querySelectorAll("a")].map((a) => a.getAttribute("href")) }));
-  check("404 page has a heading, main landmark and a way back", /Page not found/.test(nf.h1 || "") && nf.hasMain && nf.links.includes("pharmacy/"), JSON.stringify(nf));
+  check("404 page is self-contained, has a heading, main landmark and a canonical way back", /Page not found/.test(nf.h1 || "") && nf.hasMain && nf.links.includes("https://subham460.github.io/design3/pharmacy/") && nf.links.includes("https://subham460.github.io/design3/hi/pharmacy/"), JSON.stringify(nf));
   await context.close();
 }
 

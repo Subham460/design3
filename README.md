@@ -24,7 +24,7 @@ A complete, static, client-demo-ready public-record website for a fictional hosp
 | `/design3/hi/order/` | `hi/order/index.html` | `hi` | Hindi page chrome, notes and labels; the order wording itself stays verbatim in English inside a `lang="en"` block. |
 | `/design3/poster/` | `poster/index.html` | `en-IN` | Printable **bilingual** A4 counter poster, with a print button and direct links to the PDF and QR files. |
 | `/design3/hi/poster/` | `hi/poster/index.html` | `hi` | The same bilingual poster with Hindi page chrome. |
-| `/design3/404.html` | `404.html` | `en-IN` | Not-found page with a way back to the record. |
+| `/design3/404.html` | `404.html` | `en-IN` | Self-contained not-found page (inline Warm Editorial styles, no shared assets — it can be served at any URL depth) with links to the English and Hindi records. |
 
 Record page sections (stable anchors, used by the language switcher, the order mapping table and the navigation):
 
@@ -185,6 +185,7 @@ Optional live checks: `QA_LIVE_URL=https://subham460.github.io/design3/ npm test
 - **The Hindi copy is our translation** of the English dictionary. Before a real launch it should be reviewed by a fluent Hindi speaker (R10 asks for reviewed translation); the data currently present is complete and consistent.
 - **Stock search** matches the visible item name, strength, form and pack text; **price search** matches manufacturer, brand and generic name only (not prices).
 - **Demo dates are fixed** and labelled as demo; there is no routine silently rolling them forward.
+- **Links are relative to each page** (`../` for English pages, `../../` for Hindi pages), so the same static files work at a domain root and under a project path such as `/design3/`. Only the 404 page uses absolute canonical links (it can be served at any depth); if you deploy to a different path or origin, update `site.*` in `data.js` and rebuild.
 
 ---
 
