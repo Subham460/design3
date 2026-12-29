@@ -1,0 +1,11 @@
+# Local tooling and QA artefacts (the published site is committed static output)
+node_modules/
+.config/
+sample_data/
+QA_SHOTS/
+qa-shots/
+*.log
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
